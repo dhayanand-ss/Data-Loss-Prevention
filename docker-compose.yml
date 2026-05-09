@@ -1,0 +1,107 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: notifier
+    ports:
+      - "5433:5432"
+    volumes:
+      - dlp_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d notifier"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  agent1:
+    build:
+      context: .
+      dockerfile: agent1_parser/Dockerfile
+    environment:
+      GMAIL_CREDENTIALS_PATH: /secrets/gmail.json
+      AGENT1_PUBLIC_URL: http://agent1:8001
+      FIXTURES_DIR: /fixtures/emails
+    volumes:
+      - ./secrets:/secrets:ro
+      - ./fixtures/emails:/fixtures/emails:ro
+    ports:
+      - "8001:8001"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  agent2:
+    build:
+      context: .
+      dockerfile: agent2_classifier/Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      PINECONE_API_KEY: ${PINECONE_API_KEY}
+      PINECONE_INDEX_NAME: ${PINECONE_INDEX_NAME:-dlp-policies}
+      PINECONE_CLOUD: ${PINECONE_CLOUD:-aws}
+      PINECONE_REGION: ${PINECONE_REGION:-us-east-1}
+      PINECONE_REINDEX: ${PINECONE_REINDEX:-false}
+      COMPANY_DOMAIN: gmail.com
+      POLICIES_DIR: /app/agent2_classifier/policies
+      AGENT2_PUBLIC_URL: http://agent2:8002
+    volumes:
+      - ./agent2_classifier/policies:/app/agent2_classifier/policies:ro
+    ports:
+      - "8002:8002"
+
+  agent3:
+    build:
+      context: .
+      dockerfile: agent3_notifier/Dockerfile
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/notifier
+      GMAIL_CREDENTIALS_PATH: /secrets/gmail.json
+      GMAIL_SEND_CREDENTIALS_PATH: /secrets/gmail_send.json
+      MANAGER_MAP_PATH: /app/agent3_notifier/manager_map.yaml
+      REVIEW_BASE_URL: ${REVIEW_BASE_URL:-http://localhost:8004}
+      AGENT3_PUBLIC_URL: http://agent3:8003
+      AUTO_APPROVE: "true"
+      OUTBOX_DIR: /app/agent3_notifier/outbox
+    volumes:
+      - ./secrets:/secrets:ro
+      - ./agent3_notifier/outbox:/app/agent3_notifier/outbox:rw
+    ports:
+      - "8003:8003"
+      - "8004:8004"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  orchestrator:
+    build:
+      context: .
+      dockerfile: orchestrator/Dockerfile
+    environment:
+      GMAIL_CREDENTIALS_PATH: /secrets/gmail.json
+      ALLOWLIST_PATH: /app/orchestrator/allowlist.yaml
+      AGENT1_URL: http://agent1:8001
+      AGENT2_URL: http://agent2:8002
+      AGENT3_URL: http://agent3:8003
+      COMPANY_DOMAIN: gmail.com
+      GMAIL_PUBSUB_TOPIC: ${GMAIL_PUBSUB_TOPIC}
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/notifier
+    volumes:
+      - ./secrets:/secrets:ro
+      - ./orchestrator/allowlist.yaml:/app/orchestrator/allowlist.yaml:ro
+    ports:
+      - "8005:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      agent1:
+        condition: service_started
+      agent2:
+        condition: service_started
+      agent3:
+        condition: service_started
+
+volumes:
+  dlp_pg_data:

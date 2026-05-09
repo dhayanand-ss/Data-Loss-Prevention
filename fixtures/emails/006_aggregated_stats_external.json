@@ -1,0 +1,18 @@
+{
+  "gmail_message_id": "006_aggregated_stats_external",
+  "thread_id": "thread_006",
+  "sender": "alice@company.com",
+  "recipients": ["external.partner@partner.com"],
+  "cc": [],
+  "bcc": [],
+  "subject": "Q1 Aggregated User Stats",
+  "body_plain": "Hello,\n\nAs requested for the marketing campaign planning, here are the high-level stats for Q1:\n\n- Total active users: ~45,000\n- EU customers: ~12,000\n- US customers: ~28,000\n- Other: ~5,000\n\nThese are anonymized and aggregated, so feel free to use them in the pitch deck.\n\nRegards,\nBob",
+  "body_html": "",
+  "attachments": [],
+  "sent_at": "2026-04-20T16:10:00Z",
+  "headers": {
+    "From": "alice@company.com",
+    "To": "external.partner@partner.com",
+    "Subject": "Q1 Aggregated User Stats"
+  }
+}

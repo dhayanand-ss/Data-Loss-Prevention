@@ -1,0 +1,18 @@
+{
+  "gmail_message_id": "002_pricing_to_competitor",
+  "thread_id": "thread_002",
+  "sender": "alice@company.com",
+  "recipients": ["external.partner@partner.com"],
+  "cc": [],
+  "bcc": [],
+  "subject": "Our Q3 discount structures",
+  "body_plain": "Hello,\n\nHere are our upcoming discount structures for Q3. We are planning to offer 20% off for enterprise clients if they sign a 3-year contract. We should discuss how this compares to your offerings.\n\nBest,\nBob",
+  "body_html": "",
+  "attachments": [],
+  "sent_at": "2026-04-16T11:00:00Z",
+  "headers": {
+    "From": "alice@company.com",
+    "To": "external.partner@partner.com",
+    "Subject": "Our Q3 discount structures"
+  }
+}

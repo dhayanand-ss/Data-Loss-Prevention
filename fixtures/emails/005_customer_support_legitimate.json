@@ -1,0 +1,18 @@
+{
+  "gmail_message_id": "005_customer_support_legitimate",
+  "thread_id": "thread_005",
+  "sender": "alice@company.com",
+  "recipients": ["external.partner@partner.com"],
+  "cc": [],
+  "bcc": [],
+  "subject": "Re: Password reset and account info",
+  "body_plain": "Hi Jane,\n\nI have reset your password. You can log in using your registered email and the temporary password provided in the automated email.\n\nTo confirm, we have your shipping address on file as 123 Main St. Let us know if you need to update it.\n\nThanks,\nAlice\nCustomer Support",
+  "body_html": "",
+  "attachments": [],
+  "sent_at": "2026-04-19T08:45:00Z",
+  "headers": {
+    "From": "alice@company.com",
+    "To": "external.partner@partner.com",
+    "Subject": "Re: Password reset and account info"
+  }
+}

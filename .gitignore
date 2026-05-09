@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.pytest_cache/
+.mypy_cache/
+secrets/
+!secrets/.gitkeep
+client_secret_*.json
+_temp_auth.py
+*.egg-info/
+.dockerignore.bak
+
+# Local data with real personal info — ship sanitized .example versions instead
+agent3_notifier/outbox/*
+!agent3_notifier/outbox/.gitkeep
+orchestrator/allowlist.yaml
+agent3_notifier/manager_map.yaml
+DEMO.md
+
+# Local Claude Code state
+.claude/

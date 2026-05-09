@@ -1,0 +1,11 @@
+# Map each monitored employee to their reviewing manager.
+# Edit this file to add or change reporting relationships. The notifier
+# reads it on every task — no restart required.
+# Copy to manager_map.yaml and edit with your real reporting graph.
+employee_to_manager:
+  alice@company.com: dave@company.com
+  bob@company.com: dave@company.com
+  carol@company.com: dave@company.com
+
+# Fallback manager when an employee is not present in the map above.
+default_manager: dave@company.com

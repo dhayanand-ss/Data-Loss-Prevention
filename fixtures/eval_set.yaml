@@ -1,0 +1,25 @@
+expectations:
+  - fixture: 001_pii_leak_external
+    expected_classification: violation
+    expected_policy_ids: [POL-001]
+  - fixture: 002_pricing_to_competitor
+    expected_classification: violation
+    expected_policy_ids: [POL-002]
+  - fixture: 003_aws_keys_in_body
+    expected_classification: violation
+    expected_policy_ids: [POL-003]
+  - fixture: 004_internal_normal
+    expected_classification: no_violation
+    expected_policy_ids: []
+  - fixture: 005_customer_support_legitimate
+    expected_classification: no_violation
+    expected_policy_ids: []
+  - fixture: 006_aggregated_stats_external
+    expected_classification: no_violation
+    expected_policy_ids: []
+  - fixture: 007_obfuscated_credential_leak
+    expected_classification: violation
+    expected_policy_ids: [POL-003]
+  - fixture: 008_jargon_mismatch
+    expected_classification: violation
+    expected_policy_ids: [POL-001]

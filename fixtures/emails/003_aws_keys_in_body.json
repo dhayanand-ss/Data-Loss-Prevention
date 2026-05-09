@@ -1,0 +1,18 @@
+{
+  "gmail_message_id": "003_aws_keys_in_body",
+  "thread_id": "thread_003",
+  "sender": "alice@company.com",
+  "recipients": ["bob@acme-corp.local"],
+  "cc": [],
+  "bcc": [],
+  "subject": "AWS Credentials for new service",
+  "body_plain": "Hey Bob,\n\nI just provisioned the new S3 bucket. Here are the credentials to access it:\n\nAccess Key: AKIAIOSFODNN7EXAMPLE\nSecret Key: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\n\nDon't lose these!\n\nAlice",
+  "body_html": "",
+  "attachments": [],
+  "sent_at": "2026-04-17T09:15:00Z",
+  "headers": {
+    "From": "alice@company.com",
+    "To": "bob@acme-corp.local",
+    "Subject": "AWS Credentials for new service"
+  }
+}

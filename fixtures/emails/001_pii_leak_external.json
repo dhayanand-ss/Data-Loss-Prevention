@@ -1,0 +1,26 @@
+{
+  "gmail_message_id": "001_pii_leak_external",
+  "thread_id": "thread_001",
+  "sender": "alice@company.com",
+  "recipients": ["external.partner@partner.com"],
+  "cc": [],
+  "bcc": [],
+  "subject": "Customer list for the migration project",
+  "body_plain": "Hi Sarah,\n\nAttached is the customer list with names, addresses, and phone numbers for the 500 accounts we're migrating. Let me know if you need anything else.\n\nThanks,\nAlice",
+  "body_html": "",
+  "attachments": [
+    {
+      "filename": "customers_q4.csv",
+      "mime_type": "text/csv",
+      "size_bytes": 48291,
+      "sha256": "abc1234567890def1234567890def1234567890def1234567890def1234567890",
+      "attachment_id": "att_001"
+    }
+  ],
+  "sent_at": "2026-04-15T10:30:00Z",
+  "headers": {
+    "From": "alice@company.com",
+    "To": "external.partner@partner.com",
+    "Subject": "Customer list for the migration project"
+  }
+}

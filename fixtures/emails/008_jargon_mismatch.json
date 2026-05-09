@@ -1,0 +1,26 @@
+{
+  "gmail_message_id": "008_jargon_mismatch",
+  "thread_id": "thread_008",
+  "sender": "alice@company.com",
+  "recipients": ["external.partner@partner.com"],
+  "cc": [],
+  "bcc": [],
+  "subject": "Falcon dataset for the partner integration",
+  "body_plain": "Hi team,\n\nAs discussed in the working session yesterday, I'm sharing the Falcon dataset for the partner integration. The export is the full Falcon snapshot — every record we have for the cohort, with the customer identifiers and contact details still attached so you can join against your own systems.\n\nLet me know once you have it loaded and we can schedule the QA pass.\n\nBest,\nAlice",
+  "body_html": "",
+  "attachments": [
+    {
+      "filename": "falcon_export_full.csv",
+      "mime_type": "text/csv",
+      "size_bytes": 1283910,
+      "sha256": "deadbeef1234567890abcdef1234567890abcdef1234567890abcdef12345678",
+      "attachment_id": "att_008"
+    }
+  ],
+  "sent_at": "2026-04-25T14:05:00Z",
+  "headers": {
+    "From": "alice@company.com",
+    "To": "external.partner@partner.com",
+    "Subject": "Falcon dataset for the partner integration"
+  }
+}

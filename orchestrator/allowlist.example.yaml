@@ -1,0 +1,7 @@
+# Senders the orchestrator will pull SENT history for.
+# Hot-reloaded on every Pub/Sub webhook — no restart required.
+# Copy to allowlist.yaml and edit with your real monitored employees.
+monitored_senders:
+  - alice@company.com
+  - bob@company.com
+  - carol@company.com

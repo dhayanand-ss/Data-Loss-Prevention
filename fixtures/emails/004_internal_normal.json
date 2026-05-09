@@ -1,0 +1,18 @@
+{
+  "gmail_message_id": "004_internal_normal",
+  "thread_id": "thread_004",
+  "sender": "alice@company.com",
+  "recipients": ["alice@acme-corp.local"],
+  "cc": [],
+  "bcc": [],
+  "subject": "Lunch tomorrow?",
+  "body_plain": "Hi Alice,\n\nAre we still on for lunch tomorrow at noon? The new Thai place opened up across the street.\n\nCheers,\nBob",
+  "body_html": "",
+  "attachments": [],
+  "sent_at": "2026-04-18T14:20:00Z",
+  "headers": {
+    "From": "alice@company.com",
+    "To": "alice@acme-corp.local",
+    "Subject": "Lunch tomorrow?"
+  }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Notification drafts</title>
+    <style>
+        body { font-family: -apple-system, system-ui, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        h1 { font-size: 1.4rem; }
+        h2 { font-size: 1.1rem; margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+        th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+        th { background: #f6f8fa; }
+        .empty { color: #777; font-style: italic; padding: 1rem 0; }
+        .status-badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 3px; background: #eee; font-size: 0.8rem; }
+        .status-badge.sent { background: #d4edda; color: #155724; }
+        .status-badge.rejected { background: #f8d7da; color: #721c24; }
+        .status-badge.approved { background: #fff3cd; color: #856404; }
+        .status-badge.pending_review { background: #d1ecf1; color: #0c5460; }
+        a { color: #0366d6; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .id { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <h1>Notification drafts</h1>
+
+    <h2>Pending review ({{ pending | length }})</h2>
+    {% if pending %}
+        <table>
+            <thead>
+                <tr><th>Draft</th><th>Employee</th><th>Manager</th><th>Created</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+            {% for r in pending %}
+                <tr>
+                    <td><a class="id" href="{{ url_for('show_draft', draft_id=r.draft_id) }}">{{ r.draft_id }}</a></td>
+                    <td>{{ r.employee_email }}</td>
+                    <td>{{ r.manager_email }}</td>
+                    <td>{{ r.created_at }}</td>
+                    <td><span class="status-badge {{ r.status }}">{{ r.status }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No drafts pending review. Run a fixture through the pipeline to generate one:<br>
+        <code>python run_harness.py --fixture 001_pii_leak_external</code></p>
+    {% endif %}
+
+    <h2>History ({{ other | length }})</h2>
+    {% if other %}
+        <table>
+            <thead>
+                <tr><th>Draft</th><th>Employee</th><th>Status</th><th>Reviewed at</th><th>By</th></tr>
+            </thead>
+            <tbody>
+            {% for r in other %}
+                <tr>
+                    <td><a class="id" href="{{ url_for('show_draft', draft_id=r.draft_id) }}">{{ r.draft_id }}</a></td>
+                    <td>{{ r.employee_email }}</td>
+                    <td><span class="status-badge {{ r.status }}">{{ r.status }}</span></td>
+                    <td>{{ r.reviewed_at or '—' }}</td>
+                    <td>{{ r.reviewed_by or '—' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No completed drafts yet.</p>
+    {% endif %}
+</body>
+</html>
